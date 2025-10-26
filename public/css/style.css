@@ -1,0 +1,268 @@
+/* public/css/style.css */
+
+/* --- CSS Variables Tema Sekolah --- */
+:root {
+    --primary-green: #2e7d32;
+    --light-green: #66bb6a;
+    --dark-green: #1b5e20;
+    --accent-green: #81c784;
+    --bg-color: #f1f8e9; /* Latar hijau muda */
+    --card-bg: #ffffff;
+    --text-primary: #1b5e20;
+    --text-secondary: #424242;
+    --header-bg: linear-gradient(
+        135deg,
+        var(--dark-green) 0%,
+        var(--primary-green) 100%
+    );
+    --button-bg: var(--light-green);
+    --button-hover: var(--primary-green);
+}
+
+/* --- General Styles & Animasi --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* --- Header Sekolah --- */
+.main-header {
+    background: var(--header-bg);
+    color: white;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.main-header .subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+/* --- Alert/Flash Messages --- */
+.alert {
+    padding: 16px 24px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    border-left: 5px solid var(--light-green);
+    background-color: #e8f5e9;
+    color: var(--primary-green);
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* --- Card Styles (untuk buku, kategori, dll) --- */
+.task-card {
+    background: var(--card-bg);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    border-color: var(--accent-green);
+}
+
+.task-card h3 {
+    margin-top: 0;
+    color: var(--primary-green);
+}
+
+/* --- Form Styles --- */
+.form-container {
+    background: var(--card-bg);
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+    color: var(--primary-green);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    border-color: var(--light-green);
+    outline: none;
+    box-shadow: 0 0 5px rgba(102, 187, 106, 0.5);
+}
+
+/* --- Button Styles --- */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--button-bg);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: #bdbdbd;
+}
+
+/* --- Footer untuk Visi & Misi --- */
+.main-footer {
+    background-color: var(--dark-green);
+    color: white;
+    padding: 40px 20px;
+    margin-top: 60px;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+}
+
+.main-footer .footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.main-footer h3 {
+    color: var(--accent-green);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-green);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.main-footer p,
+.main-footer li {
+    text-align: left;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.main-footer ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.main-footer ul li {
+    margin-bottom: 10px;
+}
+
+.main-footer ul li::before {
+    content: "✓";
+    color: var(--accent-green);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+/* --- Tambahkan ini di bagian bawah style.css --- */
+
+/* --- Main Navigation Bar --- */
+.main-navbar {
+    background-color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-item a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.navbar-item a:hover,
+.navbar-item a.active {
+    background-color: var(--accent-green);
+    color: white;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
